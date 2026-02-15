@@ -1,0 +1,53 @@
+# Archestra MCP Server Configuration
+# AgentPit GitHub MCP Server
+
+name: agentpit-github
+description: GitHub integration MCP server for AgentPit agents
+version: 1.1.0
+category: code
+
+# Server configuration
+server:
+  transport: sse
+  port: 3000
+  
+# Required environment variables
+env:
+  - name: GITHUB_PERSONAL_ACCESS_TOKEN
+    description: GitHub personal access token for API access
+    required: true
+    secret: true
+
+# Tool definitions (auto-discovered from server)
+tools:
+  - name: github_search_repos
+    description: Search GitHub repositories by query
+    
+  - name: github_get_repo
+    description: Get detailed information about a GitHub repository
+    
+  - name: github_list_issues
+    description: List issues for a GitHub repository
+    
+  - name: github_create_issue
+    description: Create a new issue in a GitHub repository
+
+# Security configuration
+security:
+  rate_limit: 100/min
+  require_auth: true
+  allowed_origins:
+    - http://localhost:3000
+    - http://localhost:8000
+
+# Observability
+observability:
+  metrics_enabled: true
+  logging_level: info
+  tracing_enabled: true
+
+# Performance
+performance:
+  max_concurrent_requests: 10
+  timeout_seconds: 30
+  cache_ttl: 300

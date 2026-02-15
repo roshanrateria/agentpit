@@ -1,0 +1,227 @@
+.App {
+    min-height: 100vh;
+}
+
+/* Additional Racing Animations */
+@keyframes checkered-flag {
+    0% { background-position: 0 0; }
+    100% { background-position: 20px 20px; }
+}
+
+.checkered-bg {
+    background-image: 
+        linear-gradient(45deg, #1a1a1a 25%, transparent 25%), 
+        linear-gradient(-45deg, #1a1a1a 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, #1a1a1a 75%), 
+        linear-gradient(-45deg, transparent 75%, #1a1a1a 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    animation: checkered-flag 0.5s linear infinite;
+}
+
+/* Racing Stripes */
+.racing-stripes {
+    background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(0, 240, 255, 0.05) 10px,
+        rgba(0, 240, 255, 0.05) 20px
+    );
+}
+
+/* Speed Lines Effect */
+.speed-lines::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 240, 255, 0.1),
+        transparent
+    );
+    animation: speed-line-sweep 2s ease-in-out infinite;
+}
+
+@keyframes speed-line-sweep {
+    0% { left: -100%; }
+    100% { left: 200%; }
+}
+
+/* Pit Lane Indicator */
+.pit-indicator {
+    position: relative;
+}
+
+.pit-indicator::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #00F0FF, #CCFF00, #FF0055);
+}
+
+/* Race Position Badges */
+.position-1 {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: #000;
+}
+
+.position-2 {
+    background: linear-gradient(135deg, #C0C0C0, #A8A8A8);
+    color: #000;
+}
+
+.position-3 {
+    background: linear-gradient(135deg, #CD7F32, #B87333);
+    color: #000;
+}
+
+/* Timing Display */
+.timing-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+}
+
+/* Sector Colors */
+.sector-fastest {
+    color: #CCFF00;
+}
+
+.sector-personal-best {
+    color: #00F0FF;
+}
+
+.sector-slower {
+    color: #FFD600;
+}
+
+/* DRS Indicator */
+.drs-active {
+    background: #00F0FF;
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+}
+
+.drs-inactive {
+    background: #333333;
+}
+
+/* Tire Compound Colors */
+.tire-soft {
+    background: #FF0055;
+}
+
+.tire-medium {
+    background: #FFD600;
+}
+
+.tire-hard {
+    background: #FFFFFF;
+}
+
+/* Radio Message Animation */
+@keyframes radio-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.radio-active {
+    animation: radio-pulse 0.5s ease-in-out infinite;
+}
+
+/* Track Map Dot */
+.track-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #00F0FF;
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.8);
+    position: absolute;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s ease;
+}
+
+/* Lap Counter */
+.lap-counter {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 3rem;
+    letter-spacing: -0.05em;
+}
+
+/* Gap Display */
+.gap-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.875rem;
+}
+
+.gap-positive {
+    color: #FF0055;
+}
+
+.gap-negative {
+    color: #00F0FF;
+}
+
+/* Button hover effects */
+.btn-racing:hover {
+    transform: skewX(-10deg) translateY(-2px);
+}
+
+/* Card gradient borders */
+.gradient-border {
+    position: relative;
+}
+
+.gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    background: linear-gradient(135deg, #00F0FF, #CCFF00, #FF0055);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    border-radius: inherit;
+}
+
+/* Loading skeleton with racing theme */
+.skeleton-racing {
+    background: linear-gradient(
+        90deg,
+        #1a1a1a 25%,
+        #252525 50%,
+        #1a1a1a 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+/* Focus ring for accessibility */
+*:focus-visible {
+    outline: 2px solid #00F0FF;
+    outline-offset: 2px;
+}
+
+/* Smooth transitions for all interactive elements */
+button, a, input, textarea, select {
+    transition: all 0.2s ease;
+}
+
+/* Custom selection colors */
+::selection {
+    background: rgba(0, 240, 255, 0.3);
+    color: #FFFFFF;
+}
+
+::-moz-selection {
+    background: rgba(0, 240, 255, 0.3);
+    color: #FFFFFF;
+}

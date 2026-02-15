@@ -1,0 +1,64 @@
+# Docker
+docker-compose.override.yml
+.dockerignore
+
+# Environment
+.env.local
+.env.production
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp/
+.pnp.js
+coverage/
+build/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database
+*.db
+*.sqlite
+mongodb_data/
+
+# Logs
+*.log
+logs/
+
+# Memory
+memory/*.json
+!memory/.gitkeep
+
+# Test
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Misc
+.cache/
+temp/
+tmp/

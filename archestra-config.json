@@ -1,0 +1,152 @@
+{
+  "mcpServers": {
+    "agentpit-github": {
+      "command": "python",
+      "args": ["./mcp-servers/github-server.py"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+      },
+      "metadata": {
+        "name": "AgentPit GitHub Server",
+        "description": "GitHub integration MCP server for AgentPit agents",
+        "version": "1.0.0",
+        "category": "code",
+        "observability": {
+          "metrics_enabled": true,
+          "logging_level": "info",
+          "tracing_enabled": true
+        },
+        "security": {
+          "rate_limit": "100/min",
+          "require_auth": true,
+          "allowed_origins": ["http://localhost:3000", "http://localhost:8000"]
+        },
+        "performance": {
+          "max_concurrent_requests": 10,
+          "timeout_seconds": 30,
+          "cache_ttl": 300
+        }
+      }
+    },
+    "agentpit-memory": {
+      "command": "python",
+      "args": ["./mcp-servers/memory-server.py"],
+      "env": {
+        "AGENTPIT_MEMORY_PATH": "./memory"
+      },
+      "metadata": {
+        "name": "AgentPit Memory Server",
+        "description": "Persistent memory and knowledge base for AgentPit agents",
+        "version": "1.0.0",
+        "category": "storage",
+        "observability": {
+          "metrics_enabled": true,
+          "logging_level": "info",
+          "tracing_enabled": true
+        },
+        "security": {
+          "rate_limit": "200/min",
+          "require_auth": false,
+          "encryption_at_rest": true
+        },
+        "performance": {
+          "max_concurrent_requests": 50,
+          "timeout_seconds": 10,
+          "cache_ttl": 60
+        }
+      }
+    },
+    "agentpit-filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "./workspace"],
+      "metadata": {
+        "name": "AgentPit Filesystem Server",
+        "description": "File system access for AgentPit agents",
+        "version": "1.0.0",
+        "category": "storage",
+        "observability": {
+          "metrics_enabled": true,
+          "logging_level": "info",
+          "tracing_enabled": true
+        },
+        "security": {
+          "rate_limit": "50/min",
+          "require_auth": true,
+          "allowed_paths": ["./workspace"],
+          "deny_patterns": ["*.env", "*.key", "*.pem"]
+        },
+        "performance": {
+          "max_concurrent_requests": 20,
+          "timeout_seconds": 15
+        }
+      }
+    }
+  },
+  "orchestration": {
+    "platform": "Archestra",
+    "version": "1.0.0",
+    "deployment": {
+      "environment": "production",
+      "region": "us-west-2",
+      "auto_scaling": true,
+      "min_instances": 1,
+      "max_instances": 10
+    },
+    "monitoring": {
+      "metrics": [
+        "request_count",
+        "request_duration",
+        "error_rate",
+        "active_connections",
+        "memory_usage",
+        "cpu_usage"
+      ],
+      "alerts": {
+        "error_rate_threshold": 0.05,
+        "latency_p99_threshold_ms": 1000,
+        "notify_channels": ["slack", "email"]
+      }
+    },
+    "governance": {
+      "cost_tracking": true,
+      "usage_quotas": {
+        "github": "10000_requests_per_day",
+        "memory": "1GB_storage",
+        "filesystem": "500_operations_per_hour"
+      },
+      "audit_logging": true,
+      "compliance": ["SOC2", "GDPR"]
+    }
+  },
+  "agent_routing": {
+    "default_strategy": "round_robin",
+    "fallback_enabled": true,
+    "circuit_breaker": {
+      "enabled": true,
+      "failure_threshold": 5,
+      "timeout_seconds": 60
+    },
+    "load_balancing": {
+      "algorithm": "least_connections",
+      "health_check_interval": 30
+    }
+  },
+  "security": {
+    "authentication": {
+      "type": "api_key",
+      "rotation_days": 90
+    },
+    "authorization": {
+      "rbac_enabled": true,
+      "default_role": "agent"
+    },
+    "network": {
+      "tls_enabled": true,
+      "allowed_ips": ["0.0.0.0/0"],
+      "rate_limiting": {
+        "global": "1000/min",
+        "per_agent": "100/min"
+      }
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "identity": {
+    "name": "AgentPit - AI Agent Racing Control Center",
+    "theme": "Neon Circuit (F1 x Cyberpunk)",
+    "vibe": "High-Performance, Aggressive, Precision, Data-Dense",
+    "archetype": "ARCHETYPE 7: ELECTRIC & NEON (Future, Speed, Disruption)"
+  },
+  "colors": {
+    "background": {
+      "default": "#050505",
+      "card": "#0A0A0A",
+      "surface": "#111111"
+    },
+    "primary": {
+      "DEFAULT": "#00F0FF",
+      "glow": "0 0 20px rgba(0, 240, 255, 0.5)",
+      "text": "#E0FFFF"
+    },
+    "secondary": {
+      "DEFAULT": "#161618",
+      "foreground": "#A1A1AA"
+    },
+    "accent": {
+      "lime": "#CCFF00",
+      "danger": "#FF0055",
+      "warning": "#FFD600"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "muted": "#A1A1AA",
+      "dark": "#000000"
+    },
+    "border": {
+      "default": "#333333",
+      "neon": "#00F0FF",
+      "subtle": "rgba(255, 255, 255, 0.1)"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Barlow Condensed, sans-serif",
+      "body": "Inter, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scale": {
+      "h1": "text-6xl font-black tracking-tighter uppercase",
+      "h2": "text-4xl font-bold tracking-tight uppercase",
+      "h3": "text-2xl font-bold uppercase",
+      "metric": "text-3xl font-mono font-bold tracking-tight",
+      "label": "text-xs font-mono uppercase tracking-[0.2em] text-muted-foreground"
+    }
+  },
+  "visual_enhancers": {
+    "borders": {
+      "card": "border border-white/10",
+      "neon_trace": "relative overflow-hidden border border-cyan-500/50 shadow-[0_0_15px_rgba(0,240,255,0.3)]",
+      "tracing_beam": "use framer-motion to animate a glowing border around active cards"
+    },
+    "shadows": {
+      "neon": "0 0 20px rgba(0, 240, 255, 0.3)",
+      "ambient": "0 10px 40px -10px rgba(0,0,0,0.8)"
+    },
+    "glassmorphism": {
+      "nav": "bg-black/80 backdrop-blur-xl border-b border-white/10",
+      "overlay": "bg-black/60 backdrop-blur-md"
+    },
+    "gradients": {
+      "hero": "linear-gradient(to bottom, transparent, #050505)",
+      "mesh": "radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.1) 0%, transparent 50%)"
+    }
+  },
+  "layout_strategy": {
+    "dashboard": {
+      "type": "Bento Grid Mode B (High Density)",
+      "classes": "grid grid-cols-1 md:grid-cols-4 gap-4 p-4",
+      "container": "w-full max-w-[1920px] mx-auto"
+    },
+    "landing": {
+      "type": "Tetris Grid Mode A",
+      "classes": "grid grid-cols-1 md:grid-cols-12 gap-8 p-8"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-cyan-500 text-black font-bold uppercase tracking-wider hover:bg-cyan-400 hover:shadow-[0_0_20px_rgba(0,240,255,0.5)] transition-all skew-x-[-10deg] px-6 py-2 rounded-sm",
+      "secondary": "border border-white/20 text-white uppercase tracking-wider hover:bg-white/10 hover:border-white/40 transition-all skew-x-[-10deg] px-6 py-2 rounded-sm",
+      "destructive": "bg-transparent border border-red-500 text-red-500 hover:bg-red-500/10 hover:shadow-[0_0_20px_rgba(255,0,85,0.5)] uppercase tracking-wider skew-x-[-10deg] px-6 py-2 rounded-sm"
+    },
+    "cards": {
+      "base": "bg-[#0A0A0A] border border-white/10 relative overflow-hidden group hover:border-white/20 transition-colors",
+      "metric": "bg-[#0A0A0A]/80 border border-white/5 p-6 flex flex-col justify-between"
+    },
+    "inputs": {
+      "base": "bg-[#111111] border-white/10 text-white focus:ring-cyan-500 focus:border-cyan-500 placeholder:text-gray-600 font-mono text-sm rounded-none border-b-2 focus:border-cyan-400 transition-colors"
+    },
+    "tables": {
+      "header": "text-xs font-mono uppercase tracking-wider text-gray-500 border-b border-white/10 pb-2",
+      "row": "border-b border-white/5 hover:bg-white/5 transition-colors font-mono text-sm"
+    }
+  },
+  "images": {
+    "hero_background": {
+      "url": "https://images.unsplash.com/photo-1764258560163-198782335017?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NjV8MHwxfHNlYXJjaHw0fHxjeWJlcnB1bmslMjByYWNpbmclMjBjYXIlMjBhYnN0cmFjdCUyMG5lb24lMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3MTA2Njc2MXww&ixlib=rb-4.1.0&q=85",
+      "alt": "Abstract neon racing lines",
+      "usage": "Hero section background with heavy overlay"
+    },
+    "avatars": [
+      {
+        "url": "https://images.unsplash.com/photo-1770249196589-36453bf42a4b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNDR8MHwxfHNlYXJjaHwxfHxmdXR1cmlzdGljJTIwcm9ib3QlMjBwb3J0cmFpdCUyMGF2YXRhciUyMGN5YmVycHVua3xlbnwwfHx8fDE3NzEwNjY3NjJ8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Chrome Robot Avatar",
+        "usage": "Agent profile picture"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1729554608003-5ec8be42da1d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNDR8MHwxfHNlYXJjaHw0fHxmdXR1cmlzdGljJTIwcm9ib3QlMjBwb3J0cmFpdCUyMGF2YXRhciUyMGN5YmVycHVua3xlbnwwfHx8fDE3NzEwNjY3NjJ8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Glowing Entity Avatar",
+        "usage": "Agent profile picture"
+      }
+    ],
+    "logos": [
+      {
+        "url": "https://images.unsplash.com/photo-1572949645843-4395e309f43a",
+        "alt": "Tech Sponsor Logo",
+        "usage": "Sponsor carousel"
+      }
+    ]
+  },
+  "libraries": {
+    "charts": "Recharts (Customized with no grid lines, neon strokes)",
+    "animations": "Framer Motion (Use for transitions, layout shifts)",
+    "icons": "Lucide React (Standard)",
+    "maps": "react-map-gl (Optional for node visualization)"
+  },
+  "instructions_to_main_agent": [
+    "Install fonts: 'Barlow Condensed' (400, 700, 900) and 'JetBrains Mono' (400, 700) from Google Fonts.",
+    "Tailwind Config: Add colors and font families defined in this JSON.",
+    "Global CSS: Set body background to #050505 and text to #FFFFFF.",
+    "Components: Modify Shadcn components to remove 'rounded-md' and use 'rounded-none' or 'skew-x' for the racing aesthetic.",
+    "Dashboard: Implement the 'Bento Grid' layout for the main dashboard view.",
+    "Charts: Style Recharts to use Neon Cyan (#00F0FF) and Acid Lime (#CCFF00) for data lines. Remove background grids.",
+    "Hero: Use the provided abstract neon image with a heavy linear-gradient overlay so text pops.",
+    "Animations: Add hover effects to all cards - border glow or slight scale up.",
+    "Forms: Use 'variant=ghost' or custom input styles. No default white inputs."
+  ],
+  "universal_guidelines": [
+    "Do not use gradients for text.",
+    "Avoid centered layouts for the dashboard; use grid-based alignment.",
+    "Ensure high contrast for data values.",
+    "Use data-testid on all interactive elements.",
+    "Mobile Responsiveness: Stack grids on mobile, reduce padding.",
+    "Never use pure black (#000000) for card backgrounds; use #0A0A0A."
+  ]
+}

@@ -1,0 +1,63 @@
+# Archestra MCP Server Configuration
+# AgentPit Memory MCP Server
+
+name: agentpit-memory
+description: Persistent memory and knowledge base for AgentPit agents
+version: 1.1.0
+category: storage
+
+# Server configuration
+server:
+  transport: sse
+  port: 3000
+
+# Required environment variables
+env:
+  - name: AGENTPIT_MEMORY_PATH
+    description: Path to memory storage directory
+    required: false
+    default: /data/memory
+
+# Tool definitions
+tools:
+  - name: memory_store
+    description: Store information in agent memory
+    
+  - name: memory_recall
+    description: Retrieve information from agent memory
+    
+  - name: memory_search
+    description: Search through agent memory
+    
+  - name: memory_delete
+    description: Delete a memory entry
+
+# Resources
+resources:
+  - uriTemplate: memory://{memory_id}
+    name: Agent Memory
+    description: Access agent memory by ID
+
+# Security configuration
+security:
+  rate_limit: 200/min
+  require_auth: false
+  encryption_at_rest: true
+
+# Observability
+observability:
+  metrics_enabled: true
+  logging_level: info
+  tracing_enabled: true
+
+# Performance
+performance:
+  max_concurrent_requests: 50
+  timeout_seconds: 10
+  cache_ttl: 60
+
+# Volumes
+volumes:
+  - name: memory-data
+    path: /data/memory
+    description: Persistent memory storage
